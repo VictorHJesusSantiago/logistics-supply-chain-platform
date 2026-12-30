@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b2d">
+  <title>Northstar · Operações logísticas</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Navegação principal">
+      <a class="brand" href="/" aria-label="Northstar, início">
+        <span class="brand-mark">N</span>
+        <span class="brand-copy"><strong>northstar</strong><small>LOGISTICS OS</small></span>
+      </a>
+      <div class="workspace-label">WORKSPACE <span class="online-dot"></span></div>
+      <nav id="navigation" class="navigation">
+        <button class="nav-item active" data-view="overview"><span class="nav-icon">⌂</span> Visão geral</button>
+        <button class="nav-item" data-view="orders"><span class="nav-icon">▤</span> Pedidos <span class="nav-count" id="order-count">0</span></button>
+        <button class="nav-item" data-view="inventory"><span class="nav-icon">▦</span> Estoque</button>
+        <button class="nav-item" data-view="shipments"><span class="nav-icon">↗</span> Transporte</button>
+        <button class="nav-item" data-view="products"><span class="nav-icon">◫</span> Produtos</button>
+        <button class="nav-item" data-view="customers"><span class="nav-icon">♙</span> Clientes</button>
+        <button class="nav-item" data-view="suppliers"><span class="nav-icon">◈</span> Fornecedores</button>
+        <button class="nav-item" data-view="purchase_orders"><span class="nav-icon">▧</span> Compras</button>
+        <button class="nav-item" data-view="routes"><span class="nav-icon">⌁</span> Rotas & frota</button>
+        <button class="nav-item" data-view="warehouses"><span class="nav-icon">▤</span> Armazéns</button>
+        <button class="nav-item" data-view="cold_chain"><span class="nav-icon">❄</span> Cadeia fria</button>
+        <button class="nav-item" data-view="customs_documents"><span class="nav-icon">◎</span> Aduaneiro</button>
+        <button class="nav-item" data-view="returns"><span class="nav-icon">↩</span> Devoluções</button>
+        <button class="nav-item" data-view="invoices"><span class="nav-icon">＄</span> Cobrança</button>
+        <button class="nav-item" data-view="audit"><span class="nav-icon">≋</span> Auditoria</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="demo-note"><span>✦</span><div><strong>Ambiente de demonstração</strong><small>Dados fictícios · SQLite local</small></div></div>
+        <div class="profile">
+          <div class="avatar" id="profile-avatar">AD</div>
+          <div class="profile-copy"><strong id="profile-name">Demo admin</strong><small id="profile-role">Administrador</small></div>
+          <span class="profile-menu">•••</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>Operações</span><span class="crumb-slash">/</span><strong id="page-name">Visão geral</strong></div>
+        <div class="topbar-actions">
+          <label class="role-picker"><span>Perfil de demonstração</span>
+            <select id="role-select" aria-label="Perfil de demonstração">
+              <option value="demo-admin-token">Administrador</option>
+              <option value="demo-warehouse-token">Operador de armazém</option>
+              <option value="demo-carrier-token">Transportadora</option>
+              <option value="demo-customer-token">Cliente</option>
+            </select>
+          </label>
+          <button class="icon-button notification-button" id="refresh-button" aria-label="Atualizar dados">↻</button>
+          <div class="top-avatar" id="top-avatar">NS</div>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <section id="view-overview" class="view active-view">
+          <div class="welcome-row">
+            <div><div class="eyebrow"><span class="live-pulse"></span> MONITORAMENTO AO VIVO <span class="eyebrow-date" id="today-label"></span></div>
+              <h1>Bom dia, equipe <span class="wave">✳</span></h1>
+              <p class="intro">Acompanhe o movimento da sua cadeia de ponta a ponta.</p></div>
+            <button class="button button-primary" data-open="orders"><span>＋</span> Criar pedido</button>
+          </div>
+          <div class="metric-grid" id="metrics" aria-live="polite">
+            <article class="metric-card"><div class="metric-top"><span>Pedidos ativos</span><span class="metric-icon blue">▤</span></div><strong id="metric-orders">—</strong><small><span class="metric-neutral">Carregando</span> pedidos em andamento</small><div class="sparkline blue-line">▁▂▂▃▃▅▄▆▅▇</div></article>
+            <article class="metric-card"><div class="metric-top"><span>Unidades disponíveis</span><span class="metric-icon violet">▦</span></div><strong id="metric-stock">—</strong><small><span class="metric-neutral">Lotes</span> rastreados por validade</small><div class="sparkline violet-line">▁▂▁▃▂▄▃▅▄▆</div></article>
+            <article class="metric-card"><div class="metric-top"><span>Cargas em trânsito</span><span class="metric-icon green">↗</span></div><strong id="metric-shipments">—</strong><small><span class="metric-neutral">Rotas</span> com rastreamento ativo</small><div class="sparkline green-line">▁▁▂▂▃▂▄▅▄▅</div></article>
+            <article class="metric-card"><div class="metric-top"><span>Alertas de temperatura</span><span class="metric-icon amber">❄</span></div><strong id="metric-alerts">—</strong><small><span class="metric-neutral">Sensores</span> fora da faixa de controle</small><div class="sparkline amber-line">▁▁▁▂▁▁▁▂▁▁</div></article>
+          </div>
+          <div class="section-heading"><div><h2>Fluxo de pedidos</h2><p>Visibilidade das etapas operacionais</p></div><button class="text-button" data-view="orders">Ver todos <span>→</span></button></div>
+          <div class="pipeline-card" id="pipeline">
+            <div class="pipeline-step"><span class="step-node blue-node">01</span><div><small>Entrada</small><strong id="stage-created">0</strong><span>Pedidos novos</span></div></div><div class="pipeline-connector"></div>
+            <div class="pipeline-step"><span class="step-node violet-node">02</span><div><small>Armazém</small><strong id="stage-warehouse">0</strong><span>Separação e embalagem</span></div></div><div class="pipeline-connector"></div>
+            <div class="pipeline-step"><span class="step-node amber-node">03</span><div><small>Transporte</small><strong id="stage-transit">0</strong><span>Em rota de entrega</span></div></div><div class="pipeline-connector"></div>
+            <div class="pipeline-step"><span class="step-node green-node">04</span><div><small>Concluído</small><strong id="stage-delivered">0</strong><span>Entregues e faturados</span></div></div>
+          </div>
+          <div class="two-column">
+            <section class="panel recent-panel"><div class="panel-heading"><div><h2>Pedidos recentes</h2><p>Atualização em tempo real</p></div><span class="subtle-badge">ÚLTIMOS</span></div><div id="recent-orders" class="recent-list"><div class="empty-state">Carregando pedidos…</div></div></section>
+            <section class="panel activity-panel"><div class="panel-heading"><div><h2>Atividade recente</h2><p>Eventos da operação</p></div><span class="live-pill"><i></i> AO VIVO</span></div><div id="recent-events" class="activity-list"><div class="empty-state">Carregando eventos…</div></div></section>
+          </div>
+          <div class="section-heading modules-heading"><div><h2>Operação integrada</h2><p>Dados sintéticos para os módulos da cadeia</p></div></div>
+          <div class="module-chips"><span>Cadastros mestres</span><span>Recebimento</span><span>Endereçamento</span><span>Picking & packing</span><span>Roteirização</span><span>Prova de entrega</span><span>Conciliação</span></div>
+        </section>
+
+        <section id="view-orders" class="view">
+          <div class="view-title-row"><div><div class="eyebrow">EXECUÇÃO COMERCIAL</div><h1>Pedidos</h1><p class="intro">Crie pedidos e acompanhe cada etapa da operação.</p></div><span class="page-badge" id="orders-badge">0 registros</span></div>
+          <div class="panel create-order-panel"><div class="panel-heading"><div><h2>Novo pedido</h2><p>Os itens serão validados contra o catálogo local.</p></div><span class="subtle-badge">IDEMPOTENTE</span></div><form id="order-form"><div id="product-choices" class="product-choices"><div class="empty-state">Carregando catálogo…</div></div><div class="form-row"><label>Referência externa <input name="external_reference" placeholder="Gerada automaticamente se vazia" maxlength="80"></label><label>Endereço de entrega <input name="shipping_address" placeholder="Padrão: São Paulo, SP" maxlength="300"></label><button class="button button-primary" type="submit">Criar pedido <span>→</span></button></div></form></div>
+          <div class="section-heading list-heading"><div><h2>Quadro operacional</h2><p>Avance o pedido por reserva, separação, transporte e entrega.</p></div><button id="orders-refresh" class="button button-outline">↻ Atualizar</button></div><div id="orders-list" class="orders-list"><div class="empty-state">Carregando…</div></div>
+        </section>
+
+        <section id="view-data" class="view"><div class="view-title-row"><div><div class="eyebrow">DADOS OPERACIONAIS</div><h1 id="data-title">Cadastros</h1><p class="intro" id="data-description">Registros locais para planejamento e execução.</p></div><button class="button button-outline" id="data-refresh">↻ Atualizar</button></div><div id="data-summary" class="data-summary"></div><div class="panel data-table-panel"><div class="table-wrap"><table><thead id="table-head"></thead><tbody id="table-body"></tbody></table></div><div id="data-empty" class="empty-state hidden">Nenhum registro disponível para este perfil.</div></div><div id="data-create-panel" class="panel data-create-panel hidden"><div class="panel-heading"><div><h2>Novo cadastro</h2><p>Adicione um registro sintético ao ambiente local.</p></div></div><form id="master-form"><div class="master-fields"><label>Nome <input name="name" required maxlength="160"></label><label>Referência <input name="reference" required maxlength="80"></label><label>Detalhes em JSON <textarea name="payload" rows="3">{}</textarea></label></div><button class="button button-primary" type="submit">Salvar cadastro</button></form></div><div id="purchase-create-panel" class="panel data-create-panel hidden"><div class="panel-heading"><div><h2>Nova ordem de compra</h2><p>Selecione um fornecedor, SKU, quantidade e custo unitário.</p></div><span class="subtle-badge">DRAFT → APROVADA → RECEBIDA</span></div><form id="purchase-form" class="receipt-grid"><label>Fornecedor <select name="supplier_id" id="purchase-supplier" required></select></label><label>SKU <select name="sku" id="purchase-sku" required></select></label><label>Referência <input name="reference" required maxlength="80" placeholder="PO-2026-100"></label><label>Quantidade <input name="quantity" type="number" min="1" max="10000" value="1" required></label><label>Custo unitário (centavos) <input name="unit_cost_cents" type="number" min="0" value="1000" required></label><button class="button button-primary" type="submit">Criar ordem</button></form></div></section>
+
+        <section id="view-inventory" class="view"><div class="view-title-row"><div><div class="eyebrow">CONTROLE FÍSICO</div><h1>Estoque & recebimento</h1><p class="intro">Posições, lotes, séries, validade e quantidade reservada.</p></div><button class="button button-outline" id="inventory-refresh">↻ Atualizar</button></div><div class="panel receive-panel"><div class="panel-heading"><div><h2>Registrar recebimento</h2><p>Entrada de compra e endereçamento no armazém.</p></div><span class="subtle-badge">FEFO</span></div><form id="receipt-form" class="receipt-grid"><label>Produto <select name="product_id" id="receipt-product" required></select></label><label>Lote <input name="lot_number" required maxlength="80" placeholder="LOT-2026-001"></label><label>Quantidade <input name="quantity" required type="number" min="1" value="1"></label><label>Número de série (se aplicável) <input name="serial_number" maxlength="120"></label><label>Posição <input name="location" required placeholder="A-01-01"></label><button class="button button-primary" type="submit">＋ Registrar entrada</button></form></div><div class="section-heading list-heading"><div><h2>Posições de estoque</h2><p>Disponibilidade por lote e número de série</p></div></div><div class="panel data-table-panel"><div class="table-wrap"><table><thead id="inventory-head"></thead><tbody id="inventory-body"></tbody></table></div></div></section>
+
+        <section id="view-activity" class="view"><div class="view-title-row"><div><div class="eyebrow">EVENTOS & CONTROLE</div><h1 id="activity-title">Atividade</h1><p class="intro" id="activity-description">Histórico operacional do ambiente.</p></div><button class="button button-outline" id="activity-refresh">↻ Atualizar</button></div><div id="activity-list" class="panel full-activity-list"></div></section>
+      </div>
+      <footer class="page-footer"><span>Northstar Logistics OS <span class="footer-dot">·</span> Simulador local</span><span>Dados sintéticos <span class="footer-dot">·</span> Nenhum serviço externo</span></footer>
+    </main>
+  </div>
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
